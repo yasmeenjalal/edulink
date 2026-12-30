@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load course_filters %}
+{% block content %}
+<h1 class="h4">المدرّسون</h1>
+<div class="row g-3">
+{% for tutor in tutors %}
+  <div class="col-sm-6 col-lg-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5"><a href="{% url 'tutoring:tutor' tutor.user_id %}">{{ tutor.user.username }}</a></h2>
+    <p>{{ tutor.specialization }}</p>
+    <span class="text-warning">{{ tutor.average_rating|rating_stars }}</span>
+  </div></div></div>
+{% empty %}<p>لا يوجد مدرّسون معتمدون بعد.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">إدارة كورساتي</h1>
+<a class="btn btn-main mb-3" href="{% url 'courses:create' %}">كورس جديد</a>
+{% for course in courses %}
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h5"><a href="{% url 'courses:detail' course.pk %}">{{ course.title }}</a></h2>
+  <a href="{% url 'courses:edit' course.pk %}">تعديل</a> · <a href="{% url 'courses:lesson_create' course.pk %}">إضافة درس</a> ·
+  <a class="text-danger" href="{% url 'courses:delete' course.pk %}">حذف</a>
+  <ul>{% for lesson in course.lessons.all %}<li>{{ lesson.title }} — <a href="{% url 'courses:lesson_edit' lesson.pk %}">تعديل</a> · <a class="text-danger" href="{% url 'courses:lesson_delete' lesson.pk %}">حذف</a></li>{% endfor %}</ul>
+</div></div>
+{% empty %}<p>لا توجد كورسات بعد.</p>{% endfor %}
+{% endblock %}

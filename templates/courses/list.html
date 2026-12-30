@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">الكورسات</h1>
+<form class="row g-2 mb-3">
+  <div class="col-md-5"><input class="form-control" name="q" value="{{ search_text }}" placeholder="ابحث عن كورس"></div>
+  <div class="col-md-3"><select class="form-select" name="category"><option value="">كل التصنيفات</option>
+    {% for category in categories %}<option value="{{ category.pk }}" {% if category.pk|stringformat:"s" == category_id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2"><select class="form-select" name="level"><option value="">كل المستويات</option>
+    {% for value, label in levels %}<option value="{{ value }}" {% if value == level %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2"><button class="btn btn-main w-100">بحث</button></div>
+</form>
+<div class="row g-3">
+  {% for course in page %}
+  <div class="col-sm-6 col-lg-4"><div class="card h-100"><div class="card-body">
+    <span class="badge text-bg-secondary">{{ course.category }}</span>
+    <h2 class="h5 mt-2"><a href="{% url 'courses:detail' course.pk %}">{{ course.title }}</a></h2>
+    <p>{{ course.description|truncatewords:15 }}</p>
+    <small>{{ course.get_level_display }} · {{ course.price }} · {{ course.created_at|date:"Y/m/d" }}</small>
+  </div></div></div>
+  {% empty %}<p>لا توجد كورسات.</p>{% endfor %}
+</div>
+<div class="d-flex justify-content-center gap-3 mt-4">
+  {% if page.has_previous %}<a href="?{{ query_string }}&page={{ page.previous_page_number }}">السابق</a>{% endif %}
+  <span>صفحة {{ page.number }} من {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?{{ query_string }}&page={{ page.next_page_number }}">التالي</a>{% endif %}
+</div>
+{% endblock %}

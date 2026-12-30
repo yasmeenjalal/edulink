@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | EduLink{% endblock %}
+{% block content %}
+<div class="card mx-auto form-card">
+  <div class="card-body">
+    <h1 class="h4 mb-3">{{ page_title }}</h1>
+    {% if user.is_authenticated and user.profile.is_tutor and not user.profile.is_approved %}
+      <div class="alert alert-warning">حسابك بانتظار اعتماد الإدارة.</div>
+    {% endif %}
+    {% if form %}
+      <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-main w-100">{{ page_title }}</button>
+      </form>
+    {% else %}
+      <p>اسم المستخدم: {{ user.username }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

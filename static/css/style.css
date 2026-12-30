@@ -1,0 +1,9 @@
+:root { --navy: #143f5c; --blue: #0587ad; --green: #1f4a24; --orange: #d97b0d; }
+body { background: #f7f9fa; color: var(--navy); }
+.btn-main { background: var(--blue); color: #fff; }
+.btn-main:hover, .btn-main:focus { background: var(--navy); color: #fff; }
+.site-footer { background: var(--green); border-top: 4px solid var(--orange); }
+.home-logo { max-height: 320px; }
+.form-card { max-width: 480px; }
+.form-card input:not([type=checkbox]), .form-card select { width: 100%; padding: .4rem .6rem; border: 1px solid #ced4da; border-radius: .375rem; }
+.form-card .helptext { display: block; font-size: .85rem; color: #6c757d; }

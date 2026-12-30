@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EduLink{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-md bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+        <img src="{% static 'images/logo_icon.png' %}" alt="شعار EduLink" height="44"> EduLink
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-label="القائمة">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-2">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'courses:list' %}">الكورسات</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:tutors' %}">المدرّسون</a></li>
+          {% if user.is_authenticated %}
+            {% if user.profile.is_student %}<li class="nav-item"><a class="nav-link" href="{% url 'tutoring:bookings' %}">حجوزاتي</a></li>{% endif %}
+            {% if user.profile.is_tutor %}<li class="nav-item"><a class="nav-link" href="{% url 'tutoring:dashboard' %}">لوحتي</a></li>{% endif %}
+            {% if user.profile.is_student %}<li class="nav-item"><a class="nav-link" href="{% url 'courses:mine' %}">كورساتي</a></li>{% endif %}
+            {% if user.profile.is_tutor %}<li class="nav-item"><a class="nav-link" href="{% url 'courses:manage' %}">إدارة كورساتي</a></li>{% endif %}
+            {% if user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">لوحة الإدارة</a></li>{% endif %}
+            {% if user.profile %}<li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">ملفي ({{ user.profile.get_role_display }})</a></li>{% endif %}
+            <li class="nav-item">
+              <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+                <button class="btn btn-outline-secondary btn-sm">خروج</button>
+              </form>
+            </li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">دخول</a></li>
+            <li class="nav-item"><a class="btn btn-main btn-sm" href="{% url 'accounts:register' %}">حساب جديد</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4 flex-grow-1">
+    {% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer text-center text-white py-3">EduLink © {% now "Y" %} — منصة تعليمية متكاملة</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
