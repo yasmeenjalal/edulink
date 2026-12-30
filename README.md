@@ -1,23 +1,35 @@
-# EduLink
+# EduLink – Online Learning Platform
 
-منصة تعليمية بـ Django تجمع الكورسات المسجلة والجلسات الخاصة مع مدرّسين معتمدين.
-فيها ثلاثة أدوار: طالب، مدرّس، ومدير.
+EduLink is an online learning platform built with Django that brings together recorded courses and one-to-one private sessions with certified instructors. The platform provides three main user roles: **Student, Instructor, and Administrator**, each with dedicated responsibilities and access permissions.
 
-## التقنيات
+## Technologies Used
 
-Python · Django 5.2 · MySQL 8 · Django REST Framework · Bootstrap
+- **Backend:** Python, Django 5.2
+- **Database:** MySQL 8
+- **API:** Django REST Framework
+- **Frontend:** Bootstrap
 
-## التشغيل محلياً
+## Local Installation and Setup
 
-1. أنشئ قاعدة البيانات:
+Follow these steps to configure and run the project locally.
+
+### 1. Create the Database
+
+Create the MySQL database using the following SQL command:
 
 ```sql
 CREATE DATABASE edulink CHARACTER SET utf8mb4;
 ```
 
-2. انسخ `.env.example` إلى `.env` وعبّئ القيم. إذا كان MySQL على منفذ غير 3306 أضف `DB_PORT`.
+### 2. Configure Environment Variables
 
-3. من مجلد المشروع:
+Copy `.env.example` to `.env` and provide the required configuration values.
+
+If MySQL is running on a port other than `3306`, specify the appropriate value using `DB_PORT`.
+
+### 3. Install Dependencies and Run the Project
+
+Open a terminal in the project directory and execute:
 
 ```bash
 pip install -r requirements.txt
@@ -26,36 +38,63 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-4. للاختبارات: `python manage.py test`
+### 4. Run Tests
 
-## الحسابات التجريبية
-
-| الدور    | اسم المستخدم | كلمة المرور    |
-| -------- | ------------ | -------------- | -------- |
-| yasmeen  | admin        | yasmeen2892004 |
-| mayar    |              | tutor          | 18112005 |
-| yasmeena |              | student        | 2892004  |
-
-## REST API
-
-| Method | Path                 | الوصف                       | الصلاحية |
-| ------ | -------------------- | --------------------------- | -------- |
-| GET    | `/api/courses/`      | الكورسات المنشورة           | عامة     |
-| GET    | `/api/courses/{id}/` | تفاصيل كورس مع عناوين دروسه | عامة     |
-| GET    | `/api/bookings/`     | حجوزات المستخدم الحالي      | طالب     |
-| POST   | `/api/bookings/`     | إنشاء حجز                   | طالب     |
-
-أمثلة (في Windows استخدم `curl.exe`):
+To execute the project's test suite, use:
 
 ```bash
+python manage.py test
+```
+
+## Demo Accounts
+
+The following table lists the demo account credentials and their corresponding roles.
+
+| Role | Username | Password |
+| --- | --- | --- |
+| yasmeen | admin | yasmeen2892004 |
+| mayar | tutor | 18112005 |
+| yasmeena | student | 2892004 |
+
+## REST API Documentation
+
+The platform provides the following REST API endpoints for accessing published courses and managing student bookings.
+
+| Method | Endpoint | Description | Permission |
+| --- | --- | --- | --- |
+| GET | `/api/courses/` | Retrieve published courses | Public |
+| GET | `/api/courses/{id}/` | Retrieve course details, including lesson titles | Public |
+| GET | `/api/bookings/` | Retrieve bookings belonging to the authenticated user | Student |
+| POST | `/api/bookings/` | Create a new booking | Student |
+
+### API Usage Examples
+
+The following examples demonstrate how to interact with the API using `curl`.
+
+**Note:** On Windows, use `curl.exe` instead of `curl`.
+
+```bash
+# Retrieve published courses
 curl http://127.0.0.1:8000/api/courses/
+
+# Retrieve the authenticated student's bookings
 curl -u STUDENT:PASSWORD http://127.0.0.1:8000/api/bookings/
+
+# Create a new booking
 curl -u STUDENT:PASSWORD -d "slot=1&note=hello" http://127.0.0.1:8000/api/bookings/
 ```
 
-رموز الرفض: `400` مخالفة قواعد الحجز، `403` بلا صلاحية، `404` العنصر غير موجود.
+### API Response Codes
 
-## مخطط ERD
+| Status Code | Description |
+| --- | --- |
+| `400` | The request violates booking rules. |
+| `403` | The user does not have the required permissions. |
+| `404` | The requested resource does not exist. |
+
+## Entity Relationship Diagram (ERD)
+
+The following diagram illustrates the database structure and the relationships between the main entities in EduLink.
 
 ```mermaid
 erDiagram
