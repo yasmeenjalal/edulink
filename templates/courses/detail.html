@@ -6,13 +6,13 @@
 <p>{{ course.description|linebreaksbr }}</p>
 {% if enrollment %}{% include "courses/progress.html" %}
 {% elif not is_owner and user.profile.is_student or not user.is_authenticated %}
-  <form method="post" action="{% url 'courses:enroll' course.pk %}">{% csrf_token %}<button class="btn btn-main">سجّل في الكورس</button></form>
+  <form method="post" action="{% url 'courses:enroll' course.pk %}">{% csrf_token %}<button class="btn btn-main"><i class="bi bi-journal-plus" aria-hidden="true"></i> سجّل في الكورس</button></form>
 {% endif %}
 {% if user.profile.is_student %}
   <form method="post" action="{% url 'courses:favorite' course.pk %}" class="mt-2">{% csrf_token %}
     <button class="btn btn-outline-danger btn-sm">{% if is_favorite %}إزالة من المفضلة{% else %}♡ أضف للمفضلة{% endif %}</button></form>
 {% endif %}
-<h2 class="h5 mt-4">الدروس ({{ lessons|length }})</h2>
+<h2 class="h5 mt-4"><i class="bi bi-list-ol" aria-hidden="true"></i> الدروس ({{ lessons|length }})</h2>
 <ol class="list-group list-group-numbered">
   {% for lesson in lessons %}<li class="list-group-item">
     {% if enrollment or is_owner %}<a href="{% url 'courses:lesson' lesson.pk %}">{{ lesson.title }}</a>{% else %}{{ lesson.title }}{% endif %}

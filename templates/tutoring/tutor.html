@@ -3,17 +3,17 @@
 {% block content %}
 <h1 class="h4">{{ tutor.user.username }} <span class="text-warning">{{ average_rating|rating_stars }}</span></h1>
 <p>{{ tutor.specialization }}{% if tutor.hourly_rate %} · سعر الساعة: {{ tutor.hourly_rate }}{% endif %}</p>
-<h2 class="h5">المواعيد المتاحة</h2>
+<h2 class="h5"><i class="bi bi-clock" aria-hidden="true"></i> المواعيد المتاحة</h2>
 {% for slot in slots %}
 <form method="post" action="{% url 'tutoring:book' slot.pk %}" class="row g-2 mb-2">{% csrf_token %}
   <div class="col-md-4">{{ slot.date|date:"l Y/m/d" }} · {{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</div>
   {% if not user.is_authenticated or user.profile.is_student %}
   <div class="col-md-6"><input class="form-control" name="note" placeholder="ملاحظة للمدرّس (اختياري)"></div>
-  <div class="col-md-2"><button class="btn btn-main w-100">احجز</button></div>
+  <div class="col-md-2"><button class="btn btn-main w-100"><i class="bi bi-calendar-plus" aria-hidden="true"></i> احجز</button></div>
   {% endif %}
 </form>
 {% empty %}<p>لا توجد مواعيد متاحة.</p>{% endfor %}
-<h2 class="h5 mt-4">التقييمات</h2>
+<h2 class="h5 mt-4"><i class="bi bi-star" aria-hidden="true"></i> التقييمات</h2>
 {% for review in reviews %}<p><span class="text-warning">{{ review.rating|rating_stars }}</span> {{ review.booking.student.username }}: {{ review.comment }}</p>
 {% empty %}<p>لا توجد تقييمات بعد.</p>{% endfor %}
 {% endblock %}

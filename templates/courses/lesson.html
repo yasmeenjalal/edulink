@@ -4,7 +4,7 @@
 <h1 class="h4 mt-2">{{ lesson.title }}</h1>
 <p>{{ lesson.content|linebreaksbr }}</p>
 {% if is_completed %}<span class="badge text-bg-success">مكتمل</span>
-{% elif enrollment %}<form method="post">{% csrf_token %}<button class="btn btn-main">أكملت الدرس</button></form>{% endif %}
+{% elif enrollment %}<form method="post">{% csrf_token %}<button class="btn btn-main"><i class="bi bi-check2-circle" aria-hidden="true"></i> أكملت الدرس</button></form>{% endif %}
 {% if enrollment and lesson.course.tutor.profile.is_approved_tutor %}<p class="mt-3"><a href="{% url 'tutoring:tutor' lesson.course.tutor.pk %}">صعب عليك الدرس؟ احجز جلسة خاصة</a></p>{% endif %}
 {% if next_lesson %}<p class="mt-3"><a href="{% url 'courses:lesson' next_lesson.pk %}">الدرس التالي: {{ next_lesson.title }}</a></p>{% endif %}
 {% endblock %}

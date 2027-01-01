@@ -1,5 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
 <p>هل تريد حذف «{{ item }}» نهائياً؟</p>
-<form method="post">{% csrf_token %}<button class="btn btn-danger">نعم، احذف</button> <a href="{% url 'courses:manage' %}">إلغاء</a></form>
+<form method="post">{% csrf_token %}<button class="btn btn-danger"><i class="bi bi-trash" aria-hidden="true"></i> نعم، احذف</button> <a href="{% url 'courses:manage' %}">إلغاء</a></form>
 {% endblock %}

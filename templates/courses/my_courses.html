@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
-<h1 class="h4">كورساتي</h1>
+<h1 class="h4"><i class="bi bi-mortarboard" aria-hidden="true"></i> كورساتي</h1>
 {% for enrollment in enrollments %}
   <a href="{% url 'courses:detail' enrollment.course.pk %}">{{ enrollment.course.title }}</a>
   {% include "courses/progress.html" %}
 {% empty %}<p>لم تسجّل في أي كورس بعد.</p>{% endfor %}
-<h2 class="h5 mt-4">المفضلة</h2>
+<h2 class="h5 mt-4"><i class="bi bi-heart" aria-hidden="true"></i> المفضلة</h2>
 <ul>{% for course in favorite_courses %}<li><a href="{% url 'courses:detail' course.pk %}">{{ course.title }}</a></li>{% empty %}<li>لا يوجد</li>{% endfor %}</ul>
 {% endblock %}

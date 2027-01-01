@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
 {% if is_dashboard %}
-<h1 class="h4">لوحتي</h1>
+<h1 class="h4"><i class="bi bi-speedometer2" aria-hidden="true"></i> لوحتي</h1>
 <div class="row g-3 mb-4 text-center">
   <div class="col-4"><div class="card card-body">الكورسات<strong>{{ courses_count }}</strong></div></div>
   <div class="col-4"><div class="card card-body">الحجوزات<strong>{{ bookings_count }}</strong></div></div>
   <div class="col-4"><div class="card card-body">متوسط التقييم<strong>{{ average_rating|floatformat:1 }}</strong></div></div>
 </div>
-<a class="btn btn-main mb-3" href="{% url 'tutoring:slots' %}">إدارة مواعيدي</a>
-{% else %}<h1 class="h4">حجوزاتي</h1>{% endif %}
+<a class="btn btn-main mb-3" href="{% url 'tutoring:slots' %}"><i class="bi bi-clock" aria-hidden="true"></i> إدارة مواعيدي</a>
+{% else %}<h1 class="h4"><i class="bi bi-calendar-check" aria-hidden="true"></i> حجوزاتي</h1>{% endif %}
 {% for booking in bookings %}
 <div class="card card-body mb-2">
   <div>{% if is_dashboard %}الطالب: {{ booking.student.username }}{% else %}المدرّس: {{ booking.slot.tutor.username }}{% endif %}
@@ -17,10 +17,10 @@
   {% if booking.note %}<small>{{ booking.note }}</small>{% endif %}
   <div class="d-flex gap-2 mt-2">
     {% if is_dashboard and booking.status == "pending" %}
-      <form method="post" action="{% url 'tutoring:status' booking.pk 'confirmed' %}">{% csrf_token %}<button class="btn btn-success btn-sm">قبول</button></form>
+      <form method="post" action="{% url 'tutoring:status' booking.pk 'confirmed' %}">{% csrf_token %}<button class="btn btn-success btn-sm"><i class="bi bi-check-circle" aria-hidden="true"></i> قبول</button></form>
     {% endif %}
     {% if is_dashboard and booking.status == "confirmed" %}
-      <form method="post" action="{% url 'tutoring:status' booking.pk 'done' %}">{% csrf_token %}<button class="btn btn-main btn-sm">إنهاء الجلسة</button></form>
+      <form method="post" action="{% url 'tutoring:status' booking.pk 'done' %}">{% csrf_token %}<button class="btn btn-main btn-sm"><i class="bi bi-flag" aria-hidden="true"></i> إنهاء الجلسة</button></form>
     {% endif %}
     {% if booking.status == "pending" or booking.status == "confirmed" %}
       <form method="post" action="{% url 'tutoring:status' booking.pk 'cancelled' %}">{% csrf_token %}<button class="btn btn-outline-danger btn-sm">{% if is_dashboard and booking.status == "pending" %}رفض{% else %}إلغاء{% endif %}</button></form>

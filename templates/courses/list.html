@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h1 class="h4">الكورسات</h1>
+<h1 class="h4"><i class="bi bi-book" aria-hidden="true"></i> الكورسات</h1>
 <form class="row g-2 mb-3">
   <div class="col-md-5"><input class="form-control" name="q" value="{{ search_text }}" placeholder="ابحث عن كورس"></div>
   <div class="col-md-3"><select class="form-select" name="category"><option value="">كل التصنيفات</option>
@@ -9,7 +9,7 @@
   <div class="col-md-2"><select class="form-select" name="level"><option value="">كل المستويات</option>
     {% for value, label in levels %}<option value="{{ value }}" {% if value == level %}selected{% endif %}>{{ label }}</option>{% endfor %}
   </select></div>
-  <div class="col-md-2"><button class="btn btn-main w-100">بحث</button></div>
+  <div class="col-md-2"><button class="btn btn-main w-100"><i class="bi bi-search" aria-hidden="true"></i> بحث</button></div>
 </form>
 <div class="row g-3">
   {% for course in page %}
